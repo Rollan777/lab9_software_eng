@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="create-countries" author="rollan">
+        <createTable tableName="countries">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="name" type="varchar(255)"/>
+            <column name="code" type="varchar(50)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create-items" author="rollan">
+        <createTable tableName="items">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="name" type="varchar(255)"/>
+            <column name="price" type="int"/>
+            <column name="quantity" type="int"/>
+            <column name="manufacturer_id" type="bigint"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="fk-item-country" author="rollan">
+        <addForeignKeyConstraint
+                baseTableName="items"
+                baseColumnNames="manufacturer_id"
+                referencedTableName="countries"
+                referencedColumnNames="id"
+                constraintName="fk_item_country"/>
+    </changeSet>
+
+</databaseChangeLog>
